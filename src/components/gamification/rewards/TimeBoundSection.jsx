@@ -29,6 +29,7 @@ const TimeBoundSection = () => {
             dispatch(updateRewardForm({ field: 'endDate', value }))
           }
           placeholder="Select End Date"
+          side="top"
         />
       )}
     </div>

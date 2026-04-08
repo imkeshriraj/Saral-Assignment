@@ -7,6 +7,7 @@ const DatePicker = ({
   placeholder = 'Select End Date',
   disabled = false,
   className = '',
+  side = 'bottom', // 'top' or 'bottom'
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
@@ -96,7 +97,9 @@ const DatePicker = ({
 
       {/* Calendar Dropdown */}
       {isOpen && (
-        <div className="absolute z-[9999] mt-2 bg-white border-2 border-purple-500 rounded-lg shadow-lg p-4 w-80">
+        <div className={`absolute z-[9999] bg-white border-2 border-purple-500 rounded-lg shadow-lg p-4 w-80 ${
+          side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'
+        }`}>
           {/* Month/Year Header */}
           <div className="flex items-center justify-between mb-4">
             <button
